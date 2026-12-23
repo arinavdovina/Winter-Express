@@ -361,3 +361,56 @@ td:first-child,th:first-child{text-align:left}
  .positive{font-size:13px}
 }
 
+
+/* Clues and lock sequence for The missing bell */
+.detective .workarea{margin-top:clamp(11px,1.75vh,23px)}
+.detective .rule{padding-bottom:clamp(10px,1.45vh,18px)}
+.detective .clue{font:700 clamp(18px,1.51vw,28px)/1.33 var(--display)}
+.detective .prompt{display:flex;align-items:center;gap:.55em;font:650 clamp(15px,1.19vw,23px)/1.35 var(--body);color:#7c3f1d;margin:.58em 0 .85em;letter-spacing:0}
+.detective .prompt svg{color:#ae422a}
+.detective .msg{min-height:3.65em}
+.detective #ans{height:clamp(47px,6.5vh,69px);font-size:clamp(16px,1.26vw,25px)}
+.evidence{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:clamp(13px,2vh,24px)}
+.evidence.clue-1,.evidence.clue-6{grid-template-columns:repeat(3,minmax(0,1fr))}
+.evidence.clue-0{grid-template-columns:1.35fr 1fr}
+.evidence.clue-4{grid-template-columns:1.05fr 1fr}
+.evidence.clue-7{grid-template-columns:1fr 1.25fr}
+.evidence-card{display:flex;flex-direction:column;justify-content:center;position:relative;padding:.69em .78em;border-radius:10px;border:1px solid #d0bb90;background:#fffdf4;box-shadow:0 2px 0 #91531211;gap:.4em;color:#113753;font-size:clamp(14px,1.11vw,22px);line-height:1.33;font-weight:600;animation:enter .3s both}
+.evidence-card h3{display:flex;gap:.48em;align-items:center;font-size:.8em;text-transform:uppercase;letter-spacing:.065em;color:#92412a}
+.evidence-card:nth-child(2){animation-delay:.06s}
+.evidence-card:nth-child(3){animation-delay:.12s}
+.clue-6 .evidence-card:nth-child(1) h3{color:#1a528f}
+.clue-6 .evidence-card:nth-child(2) h3{color:#0b6747}
+.clue-6 .evidence-card:nth-child(3) h3{color:#aa3029}
+.rail-plan,.dial{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:clamp(12px,.97vw,19px)}
+.rail-plan span,.dial span{display:flex;align-items:center;justify-content:center;gap:3px;flex-direction:column}
+.rail-plan b{background:#153955;color:#fff5da;border-radius:5px;text-align:center;padding:.46em 0;flex:1}
+.rail-plan .origin{background:#aa3828}
+.solved .rail-plan .destination{background:#117450;box-shadow:0 0 0 2px #74d3a4}
+.dial span{flex:1;padding:.46em .1em;background:#102f50;color:#ffe6a6;border:1px solid #746040;border-radius:8px}
+.solved .dial span{background:#116553;color:white;animation:unlock .5s ease-in-out backwards}
+.solved .dial span:first-child{animation-delay:.9s}
+.solved .dial span:last-child{animation-delay:.45s}
+.solved .dial span:nth-child(2){animation-delay:0s}
+@keyframes unlock{0%{background:#102f50;color:#ffe6a6}45%{transform:translateY(-4px);background:#ffcc61;color:#10334d;box-shadow:0 0 18px #ffbf3f}100%{transform:none}}
+@media(min-width:921px) and (max-width:1170px){
+ .evidence.clue-4,.evidence.clue-7{grid-template-columns:1fr}
+ .clue-4 .evidence-card,.clue-7 .evidence-card{display:grid;grid-template-columns:6.9em 1fr;align-items:center}
+}
+@media(max-width:650px){
+ .evidence{gap:6px}
+ .evidence.clue-0,.evidence.clue-2,.evidence.clue-3,.evidence.clue-4,.evidence.clue-7{grid-template-columns:1fr}
+ .clue-0 .evidence-card,.clue-2 .evidence-card,.clue-3 .evidence-card,.clue-4 .evidence-card,.clue-7 .evidence-card{display:grid;grid-template-columns:5.75em 1fr;align-items:center;gap:.6em}
+ .evidence-card{font-size:14px;padding:.55em .57em}
+ .evidence-card h3{font-size:11px;letter-spacing:.025em}
+ .clue-1 .evidence-card h3 svg,.clue-4 .evidence-card h3 svg,.clue-7 .evidence-card h3 svg{display:none}
+ .rail-plan{font-size:11px;gap:2px}
+ .detective .clue{font-size:18px}
+ .detective .prompt{font-size:15px}
+ .detective .msg{min-height:2.5em}
+}
+@media(max-width:380px){
+ .clue-4 .evidence-card,.clue-7 .evidence-card{display:flex}
+ .evidence-card{font-size:13px}
+ .rail-plan,.dial{width:100%}
+}

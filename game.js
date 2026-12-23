@@ -8,15 +8,44 @@ const list=(n,fn)=>Array.from({length:n},(_,k)=>fn(k)).join('');
 const safe=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const panelTitle=s=>'<h2 id="dialog-title">'+s+'</h2>';
 const isReduced=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const blank=()=>({current:0,begun:false,solved:Array(72).fill(''),mistakes:Array(72).fill(0),hints:Array(72).fill(false),audio:false,ru:false,motion:!isReduced()});
+const blank=()=>({bellCase:1,current:0,begun:false,solved:Array(72).fill(''),mistakes:Array(72).fill(0),hints:Array(72).fill(false),audio:false,ru:false,motion:!isReduced()});
 function normal(x) {
   return String(x).normalize('NFKC').toLowerCase().replace(/[‘’`´ʼ]/g,"'").replace(/[‑–—‐]/g,'-')
     .replace(/[“”"]/g,'').replace(/[.,!?…;]+$/g,'').trim().replace(/[.,!?…;]+$/g,'').replace(/,/g,' ')
     .replace(/\s+/g,' ').replace(/\s*'s\b/g,"'s").replace(/\s*:\s*/g,':').trim();
 }
+// Station 6. Each clue set has its own speaker and feedback.
+function caseAnswer(raw){
+ return normal(raw).replace(/cafe clock/g,'café clock')
+   .replace(/\b19\.20$/,'19:20')
+   .replace(/\b0?7[.:]20(?:\s*p\.?m\.?)?$/,'19:20')
+   .replace(/\b(?:twenty past seven|seven twenty)(?: in the evening|\s*p\.?m\.?)?$/,'19:20');
+}
+function directionBoard(){
+ return '<div class="rail-plan"><span>'+ico('TrainFront',19)+'Engine</span>'+
+  list(6,k=>'<b class="'+(k===4?'origin':k===2?'destination':'')+'">'+(k+1)+'</b>')+'</div>';
+}
+function lockBoard(){
+ return '<div class="dial">'+[['Star','Star'],['Moon','Moon'],['TreePine','Tree']].map(([icon,title])=>'<span>'+ico(icon,20)+title+'</span>').join('')+'</div>';
+}
+function evidence(c,j){
+ const cards=c.cards.map(([ic,name,body],k)=>{
+  const content=j===4&&k===0?directionBoard():j===7&&k===0?lockBoard():'<span>'+safe(body)+'</span>';
+  return '<section class="evidence-card"><h3>'+ico(ic,16)+safe(name)+'</h3>'+content+'</section>';
+ }).join('');
+ return '<div class="evidence clue-'+j+'">'+cards+'</div>';
+}
+function caseAdvice(n,raw){
+ const j=n-40,s=STOPS[5],v=n===42?caseAnswer(raw):normal(raw);
+ const hit=[/\bkira\b/,/\bada\b/,/\b19:20\b/,/\bleo\b/,/\b(3|3rd|three|third)\b/,/\bmax\b/,/\bblue\b/,/\bmoon\b.*\btree\b.*\bstar\b/][j].test(v);
+ if(j===2 && hit && !/(doesn't|does not|doesnt|don't|do not|isn't|not|never)/.test(v))return 'Время найдено. Выпиши все удары часов с 19:00 до 19:30. Есть ли среди них это время?';
+ if(j===7 && hit)return 'Порядок значков верный. Напиши команду по образцу с Press и названиями всех трёх символов.';
+ return hit?s.cases[j].fix:s.items[j][3];
+}
+
 function answers(n){return STOPS[n>>3].items[n%8][2].split('|')}
 function accepts(n,raw){
-  let v=normal(raw);
+  let v=n===42?caseAnswer(raw):normal(raw);
   if(!v) return false;
   if(n>=48) v=v.replace(/^(\d{1,2})[.](\d\d)$/,'$1:$2').replace(/^(\d{1,2}):(\d\d)\s*p\.?m\.?$/,(_,h,m)=>+h<=12&&+h>=1?(+h%12+12)+':'+m:'invalid');
   if(n===71 && /^(?:12(?::00)?\s*a\.?m\.?|12 midnight)$/.test(v))v='midnight';
@@ -27,6 +56,12 @@ function restore(){
   try{
     const s=JSON.parse(localStorage.getItem(KEY));
     if(s&&s.solved?.length===72 && s.hints?.length===72&&s.mistakes?.length===72&&Number.isInteger(s.current)&&s.current>=0&&s.current<72){
+      // Preserve the other eight stations when loading earlier saves.
+      if(s.bellCase!==1){
+        s.solved.fill('',40,48); s.mistakes.fill(0,40,48); s.hints.fill(false,40,48);
+        if(s.current>=40&&s.current<48)s.current=40;
+        s.bellCase=1;
+      }
       s.solved=s.solved.map((v,k)=>v&&accepts(k,v)?answers(k)[0]:'');return {...blank(),...s};
     }
   }catch(e){storageOK=false}
@@ -130,10 +165,11 @@ function quiz(n){
  idx=n;state.begun=true;stage=i;
  if(!state.solved[n])state.current=n;
  save();go('quiz',i>=3,reading);
- speaker=task.voice;
- const guide=state.ru?task.ru:task.story;
+ const scene=task.cases?.[j];
+ speaker=scene?scene.who:task.voice;
+ const guide=state.ru?(scene||task).ru:(scene||task).story;
  let passage=reading?`<article class="letter"><h3>${ico('FileText',21)}${task.doc}</h3>${task.text.map(p=>'<p>'+p+'</p>').join('')}</article>`:'';
- $main.innerHTML=`<section class="ticket${changed?' enter':''}">
+ $main.innerHTML=`<section class="ticket${scene?' detective':''}${changed?' enter':''}">
   <div class="paperhead">
    <div class="kicker">${ico(SIGNS[Math.floor(i/3)],18)}${skill(i)} <em>•</em> Module${task.module.length>1?'s':''} ${task.module}</div>
    <span>STATION ${String(i+1).padStart(2,'0')} / 09</span>
@@ -144,8 +180,9 @@ function quiz(n){
    <div class="rule">${state.ru?task.tip:task.rule}</div>
    <div class="workarea">${passage}
     <form id="question" novalidate autocomplete="off">
+     ${scene?evidence(scene,j):''}
      <div class="clue">${safe(item[0])}</div>
-     <h2 class="prompt">${safe(item[1]).replace('___','<span class="space" aria-label="blank"></span>')}</h2>
+     <h2 class="prompt">${scene?ico('PenLine',17):''}${safe(item[1]).replace('___','<span class="space" aria-label="blank"></span>')}</h2>
      <div class="write"><input id="ans" type="text" placeholder="${state.ru?'Ответ по-английски':'Type your answer…'}" aria-label="Your answer in English" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" maxlength="140" enterkeyhint="go"></div>
      <div class="msg" id="feedback" role="status" aria-live="polite"></div>
      <div class="actionrow"><button type="button" class="hint" data-do="hint">${ico('Lightbulb',20)}${state.ru?'Подсказка':'Hint'}</button>
@@ -156,6 +193,7 @@ function quiz(n){
  </section>${speech(speaker,guide)}`;
  line(i);
  $('#question').onsubmit=check;
+ if(scene&&changed)react(speaker);
  if(state.solved[n])correct(false);
  else{
    if(state.hints[n])showHint();
@@ -183,7 +221,7 @@ function check(e){
    save();correct(true);
  }else{
    state.mistakes[idx]++;save();note('no');
-   const hint=STOPS[idx>>3].items[idx%8][3];
+   const hint=idx>=40&&idx<48?caseAdvice(idx,raw):STOPS[idx>>3].items[idx%8][3];
    const close=answers(idx).some(a=>normal(a).replaceAll("'","")===normal(raw).replaceAll("'",""));
    const msg=close?'Проверь апостроф. Важно, где именно он стоит.':hint;
    say('Попробуй ещё. '+msg,'miss');
@@ -193,7 +231,7 @@ function check(e){
 }
 function correct(fresh){
  const input=$('#ans'),i=idx>>3;
- input.value=state.solved[idx];input.readOnly=true;input.removeAttribute('aria-invalid');input.classList.add('success');
+ input.value=state.solved[idx];input.scrollLeft=0;input.readOnly=true;input.removeAttribute('aria-invalid');input.classList.add('success');
  $('#question').classList.add('solved');
  say(STOPS[i].items[idx%8][4],'ok');
  const last=clear(i)&&(fresh||idx%8===7);
@@ -201,7 +239,7 @@ function correct(fresh){
  $('.segments').children[idx%8].classList.add('done');
  line(i);
  if(fresh){
-  note('yes');react(speaker);burst(input);
+  note(idx===47?'win':'yes');react(speaker);burst(input);
   $('.actionrow .primary').focus({preventScroll:true});
  }
 }
@@ -294,7 +332,8 @@ document.addEventListener('click',e=>{
     state.ru=!state.ru;save();header();
     const q=STOPS[stage];
     $('.rule').textContent=state.ru?q.tip:q.rule;
-    $('.talk span').textContent=state.ru?q.ru:q.story;
+    const dialogLine=q.cases?.[idx%8]||q;
+    $('.talk span').textContent=state.ru?dialogLine.ru:dialogLine.story;
     if(!state.solved[idx]){
      $('#ans').placeholder=state.ru?'Ответ по-английски':'Type your answer…';
      $('.hint').innerHTML=ico('Lightbulb',20)+(state.ru?'Подсказка':'Hint');

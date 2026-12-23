@@ -340,70 +340,226 @@ const STOPS = [
     ]
   },
   {
-    "title": "The driver’s log",
+    "title": "The missing bell",
     "module": "3–4",
     "voice": 1,
-    "story": "The driver’s log is full of mistakes. Can you repair the instructions?",
-    "ru": "В журнале машиниста ошибки. Исправим записи и правила?",
-    "rule": "Fix one mistake in each line. Type the whole corrected sentence.",
-    "tip": "В каждой записи одна ошибка. Введи всё исправленное предложение, сохрани остальные слова.",
-    "win": "The driver checks the log. The Midnight Express is on its way!",
+    "story": "Our golden bell is missing! Can you find it?",
+    "ru": "С ёлки исчез золотой колокольчик! Поможешь найти его?",
+    "rule": "Use the evidence and the cues. Write one complete sentence.",
+    "tip": "Сопоставь улики. По опорным словам напиши одно полное предложение.",
+    "win": "The golden bell is safe! The guard packed it for the journey. There’s a note from Rose under it.",
+    "cases": [
+      {
+        "who": 1,
+        "story": "The golden bell is missing from our tree! Which of us can help?",
+        "ru": "С нашей ёлки пропал золотой колокольчик! Кто из нас может помочь?",
+        "cards": [
+          [
+            "Ticket",
+            "Seat numbers",
+            "Sofia 15  ·  Kira 14  ·  Misha 13"
+          ],
+          [
+            "Eye",
+            "View of the tree",
+            "Seats 12, 14 and 16"
+          ]
+        ],
+        "fix": "После can поставь глагол без to и без окончания -s."
+      },
+      {
+        "who": 0,
+        "story": "I saw someone with a tea tray near the tree. Let’s check the café list.",
+        "ru": "Я видел у ёлки человека с подносом. Проверим график кафе.",
+        "cards": [
+          [
+            "Clock3",
+            "Monday",
+            "Leo & Ada"
+          ],
+          [
+            "Clock3",
+            "Tuesday",
+            "Ada & Max"
+          ],
+          [
+            "Clock3",
+            "Wednesday",
+            "Ada & Leo"
+          ]
+        ],
+        "fix": "Поставь always перед смысловым глаголом и проверь его окончание."
+      },
+      {
+        "who": 2,
+        "story": "Ada heard a bell near the café. Maybe it was just the clock?",
+        "ru": "Ада слышала звон у кафе. Может, это просто часы?",
+        "cards": [
+          [
+            "Clock3",
+            "Café clock",
+            "It rings every 15 minutes from 19:00."
+          ],
+          [
+            "BellRing",
+            "Ada’s note",
+            "I serve tea at 19:10. I hear a bell ten minutes later."
+          ]
+        ],
+        "fix": "В отрицании с the clock используй doesn’t и начальную форму глагола. Назови время после at."
+      },
+      {
+        "who": 1,
+        "story": "Ada saw a red scarf and a long box. The guard knows more.",
+        "ru": "Ада заметила красный шарф и длинную коробку. Расспросим проводника.",
+        "cards": [
+          [
+            "UsersRound",
+            "Staff scarves",
+            "Max wears blue. Ada wears green. Leo wears red."
+          ],
+          [
+            "FileText",
+            "Witness",
+            "The person in red takes the box away."
+          ]
+        ],
+        "fix": "Начни с Where. Перед именем нужен вспомогательный глагол, после имени — начальная форма take."
+      },
+      {
+        "who": 0,
+        "story": "The guard drew the route on my ticket. Which carriage do we need?",
+        "ru": "Проводник нарисовал маршрут на моём билете. Какой вагон нам нужен?",
+        "cards": [
+          [
+            "TrainFront",
+            "Train plan",
+            ""
+          ],
+          [
+            "Route",
+            "Guard’s route",
+            "Start in 5. Go three carriages towards the engine, then one back."
+          ]
+        ],
+        "fix": "Сформулируй команду. Начни с Go, добавь предлог направления и номер вагона."
+      },
+      {
+        "who": 2,
+        "story": "The box is in a locked cupboard. We need a member of staff.",
+        "ru": "Коробка в запертом шкафу. Нужен кто-то из сотрудников.",
+        "cards": [
+          [
+            "Medal",
+            "Blue badges",
+            "Ada & Max"
+          ],
+          [
+            "KeyRound",
+            "Cupboard keys",
+            "Max & Leo"
+          ]
+        ],
+        "fix": "После имени поставь can и начальную форму глагола. Не забудь the перед cupboard."
+      },
+      {
+        "who": 1,
+        "story": "Three boxes! One is full of glass stars. Let’s keep that one closed.",
+        "ru": "Три коробки! В одной стеклянные звёзды. Её открывать нельзя.",
+        "cards": [
+          [
+            "Star",
+            "Blue",
+            "Stars · 2 kg"
+          ],
+          [
+            "Star",
+            "Green",
+            "Stars · 1 kg"
+          ],
+          [
+            "Menu",
+            "Red",
+            "Stripes · 2 kg"
+          ]
+        ],
+        "fix": "Нужен запрет с Don’t или Do not. Назови цвет перед словом box."
+      },
+      {
+        "who": 2,
+        "story": "The red box is empty. There’s a lock on the green one. Let’s hear that bell!",
+        "ru": "Красная коробка пуста. На зелёной замок. Осталось услышать звон!",
+        "cards": [
+          [
+            "LockKeyhole",
+            "Lock",
+            ""
+          ],
+          [
+            "FileText",
+            "Two rules",
+            "The star comes right after the tree. The moon is not last."
+          ]
+        ],
+        "fix": "Начни с Press. Перечисли три значка по порядку. Перед каждым названием нужен the."
+      }
+    ],
     "items": [
       [
-        "On the platform • Give an order.",
-        "Waits behind the yellow line.",
-        "Wait behind the yellow line",
-        "Приказ или просьба начинается с начальной формы глагола без подлежащего.",
-        "A positive imperative starts with the base form."
+        "Which friend has a view of the tree?",
+        "name  ·  see  ·  the tree  ·  can",
+        "Kira can see the tree|Only Kira can see the tree",
+        "Сравни номера билетов с местами, откуда видна ёлка. Используй имя и can.",
+        "Only seat 14 is on both lists. Kira can see the tree."
       ],
       [
-        "A sign near the steps • Keep the instruction negative.",
-        "Don’t to run on the platform.",
-        "Don't run on the platform|Do not run on the platform",
-        "После don’t для запрета нужен глагол без частицы.",
-        "Use don’t + base verb for a negative instruction."
+        "These lists show all the tea deliveries. Who delivers tea every day?",
+        "the tea  ·  always  ·  name  ·  bring",
+        "Ada always brings the tea|Ada always brings tea",
+        "Найди имя, которое есть во всех трёх сменах. Покажи регулярность действия с помощью always.",
+        "Ada is on all three lists. Always goes before brings."
       ],
       [
-        "A permission notice • Keep can.",
-        "You can to sit here.",
-        "You can sit here",
-        "Убери лишнее слово после модального глагола.",
-        "Can takes the base verb without to."
+        "Does the clock ring when Ada hears the bell? Write a statement with the time.",
+        "the clock  ·  ring  ·  at + time (HH:MM)",
+        "The clock doesn't ring at 19:20|The clock does not ring at 19:20|The café clock doesn't ring at 19:20|The café clock does not ring at 19:20",
+        "Прибавь 10 минут к подаче чая. Сравни результат с двумя ближайшими ударами часов и реши, нужно ли отрицание.",
+        "The clock rings at 19:15 and 19:30. Ada hears a different bell at 19:20."
       ],
       [
-        "A safety rule • Keep the negative meaning.",
-        "Passengers can’t opens this door.",
-        "Passengers can't open this door|Passengers cannot open this door|Passengers can not open this door",
-        "После can’t смысловой глагол не получает окончаний.",
-        "Use can’t + open, even with a different subject."
+        "Ask the guard where the person takes the box. Use the person’s name.",
+        "take  ·  where  ·  the box  ·  name",
+        "Where does Leo take the box",
+        "По цвету шарфа установи имя. Спроси, куда этот человек относит коробку. Используй Present Simple.",
+        "Leo wears red. In a question, does comes before Leo and take stays in the base form."
       ],
       [
-        "An everyday job • Use the Present Simple.",
-        "The driver check the lights every day.",
-        "The driver checks the lights every day",
-        "Замени мысленно the driver на he. Как изменится глагол?",
-        "One driver → he checks."
+        "Tell the team where to go. Name only the final carriage.",
+        "carriage + number  ·  go",
+        "Go to carriage three|Go to carriage 3|Go to carriage number three|Go to carriage number 3|Go to the third carriage|Go to the 3rd carriage",
+        "Начальный вагон не считается шагом. Сначала двигайся к локомотиву, потом на один вагон обратно.",
+        "From 5, go past 4 and 3 to 2. One step back takes you to 3."
       ],
       [
-        "A daily routine • Keep the sentence negative.",
-        "Sofia don’t watch TV before school.",
-        "Sofia doesn't watch TV before school|Sofia does not watch TV before school",
-        "Для she в отрицании измени вспомогательный глагол.",
-        "She doesn’t watch. The main verb stays in the base form."
+        "You need both a blue badge and a key. Who has permission to open the cupboard?",
+        "open  ·  name  ·  can  ·  the cupboard",
+        "Max can open the cupboard|Only Max can open the cupboard",
+        "Для доступа нужны сразу две вещи. Ищи сотрудника, который есть в обоих списках.",
+        "Max is the only person with both a blue badge and a key."
       ],
       [
-        "A question about Misha’s routine • Keep the question.",
-        "Does Misha goes to school by bus?",
-        "Does Misha go to school by bus",
-        "Один глагол уже указывает на третье лицо. Проверь второй.",
-        "Does carries the third-person ending, so use go."
+        "The box with glass weighs 2 kg and has stars on it. Warn Max. Give a negative command.",
+        "open  ·  the … box  ·  colour",
+        "Don't open the blue box|Do not open the blue box|Max don't open the blue box|Max do not open the blue box",
+        "Проверь одновременно вес и рисунок на упаковке. Затем запрети Максу открывать эту коробку.",
+        "Two boxes weigh 2 kg, but only the blue one also has stars. Keep it closed!"
       ],
       [
-        "A habit • Put the frequency word in its usual place after be.",
-        "Kira is ready always at seven.",
-        "Kira is always ready at seven|Kira's always ready at seven",
-        "Наречие частотности нужно поставить между be и прилагательным.",
-        "In the usual word order, always follows is."
+        "Use each symbol once. Write one command to open the box.",
+        "Press the …, then the …, then the …",
+        "Press the moon then the tree then the star|Press the moon then the tree and then the star|Press the moon the tree and the star|Press the moon then the tree and the star|Press the moon the tree then the star|Press the moon the tree and then the star|Press the moon then press the tree then press the star|Press the moon then press the tree and then press the star|Press the moon and then the tree and then the star|Press the moon then the tree then press the star|Press the moon then the tree and then press the star",
+        "Ёлка и звезда идут подряд именно в таком порядке. Проверь, где останется луна, если начать с ёлки.",
+        "The tree and star stay together. The moon can’t be last, so it comes first. The lock clicks open!"
       ]
     ]
   },
